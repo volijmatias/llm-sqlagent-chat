@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM SQL Chat</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- marked.js para renderizar Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- plotly.js para mostrar gráficos -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="app-logo" aria-hidden="true">🧠</div>
+        <div class="app-title">
+          <span class="title">LLM SQL Chat</span>
+          <span class="subtitle">Fuentes · Consultas · Gráficos</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" title="Borrar historial" onclick="clearHistory()">Borrar historial</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Sidebar (Sources) -->
+      <aside class="sidebar left-panel" aria-label="Fuentes">
+        <div class="sidebar-header">
+          <h2>Fuentes</h2>
+          <button id="add-btn" class="chip">＋ Agregar</button>
+        </div>
+
+        <div class="drop-wrapper">
+          <h3>Sube tus archivos</h3>
+          <div id="drop-area" class="drop-area" role="button" tabindex="0">
+            <div class="drop-illustration">📥</div>
+            <div class="drop-copy">
+              <p>CSV, XLS o XLSX</p>
+              <p class="hint">Haz clic o arrastra aquí</p>
+            </div>
+            <input type="file" id="fileElem" multiple accept=".csv,.xls,.xlsx" />
+          </div>
+          <div id="upload-status" class="upload-status"></div>
+        </div>
+
+        <div class="sources-list">
+          <div class="sources-title">
+            <h3>Mis archivos subidos</h3>
+          </div>
+          <div id="file-list" class="file-list" role="list"></div>
+        </div>
+      </aside>
+
+      <!-- Chat Pane -->
+      <main class="content">
+        <section class="chat-surface">
+          <div id="chat" class="chat-box"></div>
+          <div id="plot-container" class="plot-box"></div>
+        </section>
+
+        <!-- Composer -->
+        <footer class="composer">
+          <div class="composer-inner input-container">
+            <textarea id="question" placeholder="Escribí tu pregunta…" rows="2"></textarea>
+            <div class="composer-actions">
+              <button class="primary" onclick="sendQuestion()">Enviar</button>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirm-dialog" class="confirm-overlay">
+    <div class="confirm-box">
+      <p id="confirm-message">¿Seguro que deseas eliminar este archivo?</p>
+      <div class="confirm-actions">
+        <button id="confirm-yes">Eliminar</button>
+        <button id="confirm-no">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('add-btn').addEventListener('click', () => document.getElementById('fileElem').click());
+  </script>
+</body>
+</html>
+

@@ -170,10 +170,15 @@ function addMessage(text, sender, extraHTML = "", save = true) {
     // Renderizar markdown
     msg.innerHTML = marked.parse(text) + extraHTML;
     chatBox.appendChild(msg);
-    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Scroll automático (asegura que se ejecute tras el render)
+    setTimeout(() => {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 50);
 
     return msg;
 }
+
 
 // Función para remover un mensaje (loading)
 function removeMessage(msgElement) {
